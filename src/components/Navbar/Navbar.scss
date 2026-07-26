@@ -1,0 +1,32 @@
+.navbar-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 25px;
+
+    position: absolute;
+
+    width: 100%;
+
+    font-family: "Montserrat", sans-serif;
+}
+
+.navbar-navlink {
+    display: inline-block;
+}
+
+.navbar-navlink p {
+    text-align: center;
+}
+
+.navbar-icon {
+    text-decoration: none;
+    color: var(--c-primary);
+    cursor: pointer;
+}
+
+.navbar-container a {
+    text-decoration: none;
+    color: var(--c-primary);
+    font-weight: 700;
+}
