@@ -1,3 +1,7 @@
+.no-transition {
+    transition: none !important;
+}
+
 .navbar-container {
     display: flex;
     flex-direction: row;
@@ -7,15 +11,38 @@
     position: absolute;
 
     width: 100%;
+    margin-top: 35px;
 
     font-family: "Montserrat", sans-serif;
+    transition: top 1.5s ease-out;
+}
+
+.navbar-container-topside  {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 25px;
+
+    position: absolute;
+    
+    width: 100%;
+    top: 0;
+
+    font-family: "Montserrat", sans-serif;
+    transition: top 1.5s ease-out;
 }
 
 .navbar-navlink {
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all .2s ease-in-out;
+    color: var(--c-primary-highlight);
 }
 
 .navbar-navlink p {
+    margin-top: 5px;
+    font-size: 10pt;
     text-align: center;
 }
 
@@ -25,8 +52,15 @@
     cursor: pointer;
 }
 
-.navbar-container a {
+.navbar-navlink {
     text-decoration: none;
     color: var(--c-primary);
     font-weight: 700;
 }
+
+.navbar-navlink:hover {
+    transform: scale(1.1);
+    color: var(--c-primary-highlight);
+}
+
+.navbar-navlink:hover .navbar-icon { color: var(--c-primary-highlight); }

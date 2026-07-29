@@ -16,6 +16,14 @@
     user-select: none;
 }
 
-.homepage-h1 span { font-weight: bold; cursor: pointer; color: var(--c-primary); } 
+.homepage-h1 span { 
+    font-weight: bold; 
+    cursor: pointer; 
+    color: var(--c-primary); 
+    transition: all 0.1s ease-in-out;
+    &:hover {
+        color: var(--c-primary-highlight);
+    } 
+} 
 
 .homepage-h2 { font-size: 1.5rem; letter-spacing: 1.5px; }

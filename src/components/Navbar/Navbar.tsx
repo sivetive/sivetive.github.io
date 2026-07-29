@@ -1,41 +1,33 @@
-import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router";
+import { NavLink } from "react-router";
 
 import {FaHome} from 'react-icons/fa';
+import {GrWorkshop} from 'react-icons/gr';
 
 import './Navbar.scss';
 import { IconContext } from "react-icons/lib";
+import { useEffect, useState } from "react";
 
-const Navbar = () => {
-    const location = useLocation();
-    const [isHomePage, setIsHomePage] = useState(true);
-    const [componentTop, setComponentTop] = useState(0);
+const Navbar = ({isHomePage, topPosition}) => {    
+    const [isNavbarLoaded, setIsNavbarLoaded] = useState(false);
     
     useEffect(() => {
-        if(location.pathname === '/') {
-            const titleH2 = document.querySelector('.homepage-h2');
-            if(titleH2) {
-                const rect = titleH2.getBoundingClientRect();
-                setComponentTop(rect.bottom + window.scrollY);
-                setIsHomePage(true);
-                return;
-            }
-        }
-        setIsHomePage(false);
-    }, []);
+        setTimeout(() => {
+            setIsNavbarLoaded(true);
+        }, 250);
+    })
 
-    return <nav className="navbar-container" style={{
-        top: `${componentTop}px`,
-    }}>
-        <IconContext.Provider value={{className: 'navbar-icon', size: '48'}}>
+    return <nav
+        className={`${isHomePage ? 'navbar-container' : 'navbar-container-topside'} ${!isNavbarLoaded ? 'no-transition' : ''}`} 
+        style={
+        isHomePage ? {top: `${topPosition}px`} : {}}>
+        <IconContext.Provider value={{className: 'navbar-icon', size: '36'}}>
             <NavLink to='/' end className='navbar-navlink'>
                     <FaHome /><p>Home</p>
             </NavLink>
-            <NavLink to='/' end className='navbar-navlink'>
-                    <FaHome /><p>Home</p>
+            <NavLink to='/experience' end className='navbar-navlink'>
+                    <GrWorkshop /><p>Experience</p>
             </NavLink>
         </IconContext.Provider>
-        
     </nav>
 }
 
